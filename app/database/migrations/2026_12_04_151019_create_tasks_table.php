@@ -17,9 +17,9 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->strind('status', 20)->default('pending')->index();
-            $table->int('total_urls')->default(0);
-            $table->int('done_urls')->default(0);
+            $table->string('status', 20)->default('pending')->index();
+            $table->unsignedInteger('total_urls')->default(0);
+            $table->unsignedInteger('done_urls')->default(0);
 
             $table->timestamps();
         });

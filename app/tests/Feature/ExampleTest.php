@@ -2,20 +2,20 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
     /**
-     * A basic test example.
+     * Корень приложения редиректит на список задач,
+     * а гостя уже оттуда middleware auth уводит на /login.
      *
      * @return void
      */
-    public function test_the_application_returns_a_successful_response()
+    public function test_the_application_redirects_root_to_tasks()
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertRedirect('/tasks');
     }
 }
